@@ -24,7 +24,9 @@ final class LogoutHandlerTest extends TestCase
         $session = $this->createMock(SessionInterface::class);
         $session->expects($this->once())->method('clear');
 
-        $handler = new LogoutHandler(loginUrl: '/user/login');
+        $handler = new LogoutHandler(
+            loginUrl: '/user/login',
+        );
 
         $request = new ServerRequest()->withAttribute(SessionInterface::class, $session);
 
@@ -37,7 +39,9 @@ final class LogoutHandlerTest extends TestCase
     #[Test]
     public function redirectsToLoginWhenNoSessionPresent(): void
     {
-        $handler = new LogoutHandler(loginUrl: '/user/login');
+        $handler = new LogoutHandler(
+            loginUrl: '/user/login',
+        );
 
         $response = $handler->handle(new ServerRequest());
 

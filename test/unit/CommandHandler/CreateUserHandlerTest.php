@@ -93,7 +93,9 @@ final class CreateUserHandlerTest extends TestCase
     #[Test]
     public function successfulSaveOfAnActiveUserSkipsTheVerificationEmail(): void
     {
-        $command = $this->createCommand(active: true);
+        $command = $this->createCommand(
+            active: true,
+        );
 
         $users = $this->createStub(UserRepositoryInterface::class);
         $users->method('save')->willReturn(1);

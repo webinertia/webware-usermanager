@@ -17,7 +17,9 @@ final class ToggleUserActiveCommandTest extends TestCase
     #[Test]
     public function constructorAssignsId(): void
     {
-        $command = new ToggleUserActiveCommand(id: 42);
+        $command = new ToggleUserActiveCommand(
+            id: 42,
+        );
 
         static::assertSame(42, $command->id);
         static::assertSame('User status updated.', $command->successMessage);
@@ -27,7 +29,9 @@ final class ToggleUserActiveCommandTest extends TestCase
     #[Test]
     public function getCommandNameReturnsFullyQualifiedClassName(): void
     {
-        $command = new ToggleUserActiveCommand(id: 1);
+        $command = new ToggleUserActiveCommand(
+            id: 1,
+        );
 
         static::assertSame(ToggleUserActiveCommand::class, $command->getCommandName());
     }

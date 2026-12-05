@@ -78,8 +78,12 @@ final class UserRepositoryIntegrationTest extends TestCase
     #[Test]
     public function findAllReturnsAllUsers(): void
     {
-        $this->repository->insert($this->userData(email: 'a@example.com'));
-        $this->repository->insert($this->userData(email: 'b@example.com'));
+        $this->repository->insert($this->userData(
+            email: 'a@example.com',
+        ));
+        $this->repository->insert($this->userData(
+            email: 'b@example.com',
+        ));
 
         $emails = [];
         foreach ($this->repository->findAll() as $user) {
@@ -92,7 +96,9 @@ final class UserRepositoryIntegrationTest extends TestCase
     #[Test]
     public function findByEmailReturnsUser(): void
     {
-        $this->repository->insert($this->userData(email: 'jane@example.com'));
+        $this->repository->insert($this->userData(
+            email: 'jane@example.com',
+        ));
 
         self::assertSame('jane@example.com', $this->repository->findByEmail('jane@example.com')?->email);
     }
@@ -100,7 +106,9 @@ final class UserRepositoryIntegrationTest extends TestCase
     #[Test]
     public function insertsAndReadsBackUser(): void
     {
-        $id = $this->repository->insert($this->userData(email: 'jane@example.com'));
+        $id = $this->repository->insert($this->userData(
+            email: 'jane@example.com',
+        ));
 
         $user = $this->repository->findById($id);
 
@@ -113,7 +121,9 @@ final class UserRepositoryIntegrationTest extends TestCase
     #[Test]
     public function updateChangesStoredUser(): void
     {
-        $id = $this->repository->insert($this->userData(email: 'jane@example.com'));
+        $id = $this->repository->insert($this->userData(
+            email: 'jane@example.com',
+        ));
 
         $this->repository->update($id, ['firstName' => 'Janet', 'active' => 0]);
 
@@ -125,7 +135,9 @@ final class UserRepositoryIntegrationTest extends TestCase
 
     protected function setUp(): void
     {
-        if (! getenv(name: 'TESTS_ADAPTER_MYSQL')) {
+        if (! getenv(
+            name: 'TESTS_ADAPTER_MYSQL',
+        )) {
             self::markTestSkipped('MySQL adapter is not configured.');
         }
 
@@ -135,7 +147,9 @@ final class UserRepositoryIntegrationTest extends TestCase
         $gateway = new TableGateway(
             table             : new TableIdentifier(Schema::User->value),
             adapter           : $this->adapter,
-            resultSetPrototype: new RowPrototypeResultSet(rowPrototype: new User()),
+            resultSetPrototype: new RowPrototypeResultSet(
+                rowPrototype: new User(),
+            ),
         );
 
         $this->repository = new UserRepository(

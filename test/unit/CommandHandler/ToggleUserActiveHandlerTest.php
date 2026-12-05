@@ -25,7 +25,9 @@ final class ToggleUserActiveHandlerTest extends TestCase
         $users = $this->createStub(UserRepositoryInterface::class);
         $users->method('findById')->willReturn(null);
 
-        $result = new ToggleUserActiveHandler($users)->handle(new ToggleUserActiveCommand(id: 999));
+        $result = new ToggleUserActiveHandler($users)->handle(new ToggleUserActiveCommand(
+            id: 999,
+        ));
 
         static::assertSame(MessageStatus::Failure, $result->getStatus());
         static::assertSame('User not found.', $result->getResult());
@@ -47,7 +49,9 @@ final class ToggleUserActiveHandlerTest extends TestCase
             ->with(1, ['active' => 0])
             ->willReturn(1);
 
-        $result = new ToggleUserActiveHandler($users)->handle(new ToggleUserActiveCommand(id: 1));
+        $result = new ToggleUserActiveHandler($users)->handle(new ToggleUserActiveCommand(
+            id: 1,
+        ));
 
         static::assertSame(MessageStatus::Success, $result->getStatus());
     }
@@ -68,7 +72,9 @@ final class ToggleUserActiveHandlerTest extends TestCase
             ->with(1, ['active' => 1])
             ->willReturn(1);
 
-        $result = new ToggleUserActiveHandler($users)->handle(new ToggleUserActiveCommand(id: 1));
+        $result = new ToggleUserActiveHandler($users)->handle(new ToggleUserActiveCommand(
+            id: 1,
+        ));
 
         static::assertSame(MessageStatus::Success, $result->getStatus());
     }

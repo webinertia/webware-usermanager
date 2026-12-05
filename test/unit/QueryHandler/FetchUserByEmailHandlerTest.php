@@ -26,7 +26,9 @@ final class FetchUserByEmailHandlerTest extends TestCase
         $users->method('findByEmail')->willReturn(null);
 
         $handler = new FetchUserByEmailHandler($users);
-        $result  = $handler->handle(new FetchUserByEmailQuery(email: 'jane@example.com'));
+        $result  = $handler->handle(new FetchUserByEmailQuery(
+            email: 'jane@example.com',
+        ));
 
         self::assertSame(MessageStatus::Failure, $result->getStatus());
         self::assertNull($result->getResult());
@@ -35,12 +37,16 @@ final class FetchUserByEmailHandlerTest extends TestCase
     #[Test]
     public function handleReturnsUserOnSuccess(): void
     {
-        $user  = new User(id: 7);
+        $user = new User(
+            id: 7,
+        );
         $users = $this->createStub(UserRepositoryInterface::class);
         $users->method('findByEmail')->willReturn($user);
 
         $handler = new FetchUserByEmailHandler($users);
-        $result  = $handler->handle(new FetchUserByEmailQuery(email: 'jane@example.com'));
+        $result  = $handler->handle(new FetchUserByEmailQuery(
+            email: 'jane@example.com',
+        ));
 
         self::assertSame(MessageStatus::Success, $result->getStatus());
         self::assertSame($user, $result->getResult());

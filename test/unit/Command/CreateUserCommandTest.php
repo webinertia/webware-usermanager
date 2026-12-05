@@ -25,7 +25,9 @@ final class CreateUserCommandTest extends TestCase
     {
         $plaintext = bin2hex(random_bytes(16));
 
-        $command = $this->command(passwordHash: $plaintext);
+        $command = $this->command(
+            passwordHash: $plaintext,
+        );
 
         static::assertNotSame($plaintext, $command->passwordHash);
         static::assertTrue(password_verify($plaintext, $command->passwordHash));
@@ -34,7 +36,9 @@ final class CreateUserCommandTest extends TestCase
     #[Test]
     public function constructorLowercasesEmail(): void
     {
-        $command = $this->command(email: 'JANE@EXAMPLE.COM');
+        $command = $this->command(
+            email: 'JANE@EXAMPLE.COM',
+        );
 
         static::assertSame('jane@example.com', $command->email);
     }
@@ -64,7 +68,9 @@ final class CreateUserCommandTest extends TestCase
     #[Test]
     public function roleIdAcceptsRoleName(): void
     {
-        $command = $this->command(roleId: 'Member');
+        $command = $this->command(
+            roleId: 'Member',
+        );
 
         static::assertSame('Member', $command->roleId);
     }

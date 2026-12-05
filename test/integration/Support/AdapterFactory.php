@@ -38,11 +38,21 @@ final class AdapterFactory
             adapterConfig     : [
                 'driver'     => Mysql\Pdo\Driver::class,
                 'connection' => [
-                    'hostname' => (string) getenv(name: 'TESTS_ADAPTER_MYSQL_HOSTNAME'),
-                    'port'     => (string) getenv(name: 'TESTS_ADAPTER_MYSQL_PORT'),
-                    'username' => (string) getenv(name: 'TESTS_ADAPTER_MYSQL_USERNAME'),
-                    'password' => (string) getenv(name: 'TESTS_ADAPTER_MYSQL_PASSWORD'),
-                    'database' => (string) getenv(name: 'TESTS_ADAPTER_MYSQL_DATABASE'),
+                    'hostname' => (string) getenv(
+                        name: 'TESTS_ADAPTER_MYSQL_HOSTNAME',
+                    ),
+                    'port'     => (string) getenv(
+                        name: 'TESTS_ADAPTER_MYSQL_PORT',
+                    ),
+                    'username' => (string) getenv(
+                        name: 'TESTS_ADAPTER_MYSQL_USERNAME',
+                    ),
+                    'password' => (string) getenv(
+                        name: 'TESTS_ADAPTER_MYSQL_PASSWORD',
+                    ),
+                    'database' => (string) getenv(
+                        name: 'TESTS_ADAPTER_MYSQL_DATABASE',
+                    ),
                 ],
             ],
             driverDependencies: new Mysql\ConfigProvider()->getDependencies(),

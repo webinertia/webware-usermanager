@@ -135,7 +135,9 @@ final class CreateUserHandlerTest extends TestCase
         $response = $this->handler($template)->handle(
             new ServerRequest()->withAttribute(
                 CreateUserState::class,
-                new CreateUserState(assignableRoles: ['Member', 'Administrator']),
+                new CreateUserState(
+                    assignableRoles: ['Member', 'Administrator'],
+                ),
             ),
         );
 

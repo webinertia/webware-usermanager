@@ -132,7 +132,9 @@ final class ProcessSetPasswordMiddlewareTest extends TestCase
         $token = bin2hex(random_bytes(16));
 
         $request = $this->process(
-            bus    : $this->busReturning(new User(id: 4)),
+            bus    : $this->busReturning(new User(
+                id: 4,
+            )),
             request: new ServerRequest()->withAttribute('token', $token),
         );
 
@@ -170,7 +172,9 @@ final class ProcessSetPasswordMiddlewareTest extends TestCase
 
         $bus = $this->createStub(MessageBusInterface::class);
         $bus->method('handle')->willReturn(new QueryResult(
-            new FetchUserByVerificationTokenQuery(token: $token),
+            new FetchUserByVerificationTokenQuery(
+                token: $token,
+            ),
             MessageStatus::Failure,
             null,
         ));

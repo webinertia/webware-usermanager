@@ -25,7 +25,9 @@ final class CheckUserActiveHandlerTest extends TestCase
         $users->method('checkStatus')->willReturn(true);
 
         $handler = new CheckUserActiveHandler($users);
-        $result  = $handler->handle(new CheckUserActiveQuery(id: 7));
+        $result  = $handler->handle(new CheckUserActiveQuery(
+            id: 7,
+        ));
 
         self::assertSame(MessageStatus::Success, $result->getStatus());
         self::assertTrue($result->getResult());

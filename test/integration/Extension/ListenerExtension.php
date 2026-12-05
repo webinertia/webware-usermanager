@@ -35,7 +35,9 @@ final class ListenerExtension implements Extension
     {
         $loaders = [];
 
-        if (getenv(name: 'TESTS_ADAPTER_MYSQL')) {
+        if (getenv(
+            name: 'TESTS_ADAPTER_MYSQL',
+        )) {
             $loaders[] = new MysqlFixtureLoader();
         }
 

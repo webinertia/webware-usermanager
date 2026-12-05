@@ -210,8 +210,12 @@ final class FetchAssignableRolesHandlerTest extends TestCase
         $acl = $this->createStub(AclInterface::class);
         $acl->method('getRoles')->willReturn($registry);
 
-        $result = new FetchAssignableRolesHandler(acl: $acl)->handle(
-            new FetchAssignableRolesQuery(actorRoleId: $actorRoleId),
+        $result = new FetchAssignableRolesHandler(
+            acl: $acl,
+        )->handle(
+            new FetchAssignableRolesQuery(
+                actorRoleId: $actorRoleId,
+            ),
         );
 
         self::assertSame(MessageStatus::Success, $result->getStatus());

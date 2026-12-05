@@ -26,7 +26,9 @@ final readonly class FetchAssignableRolesHandler implements QueryHandlerInterfac
         return new QueryResult(
             query : $query,
             status: MessageStatus::Success,
-            result: $this->assignableRoles(actorRoleId: $query->actorRoleId),
+            result: $this->assignableRoles(
+                actorRoleId: $query->actorRoleId,
+            ),
         );
     }
 

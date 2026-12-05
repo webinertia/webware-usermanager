@@ -65,7 +65,9 @@ final readonly class UpdateUserModalMiddleware implements MiddlewareInterface
             return $handler->handle($request->withAttribute(self::class, self::emptyViewModel()));
         }
 
-        $result = $this->messageBus->handle(new FetchUserByIdQuery(id: $id));
+        $result = $this->messageBus->handle(new FetchUserByIdQuery(
+            id: $id,
+        ));
 
         if (MessageStatus::Failure === $result->getStatus()) {
             return $handler->handle($request->withAttribute(self::class, self::emptyViewModel()));

@@ -67,7 +67,15 @@ final class UpdateUserModalMiddlewareTest extends TestCase
         $messageBus = $this->createStub(MessageBusInterface::class);
         $messageBus
             ->method('handle')
-            ->willReturn(new QueryResult(new FetchUserByIdQuery(id: 99), MessageStatus::Failure, null));
+            ->willReturn(
+                new QueryResult(
+                    new FetchUserByIdQuery(
+                        id: 99,
+                    ),
+                    MessageStatus::Failure,
+                    null,
+                ),
+            );
 
         $attached = null;
 
@@ -153,7 +161,15 @@ final class UpdateUserModalMiddlewareTest extends TestCase
         $messageBus = $this->createStub(MessageBusInterface::class);
         $messageBus
             ->method('handle')
-            ->willReturn(new QueryResult(new FetchUserByIdQuery(id: 1), MessageStatus::Failure, null));
+            ->willReturn(
+                new QueryResult(
+                    new FetchUserByIdQuery(
+                        id: 1,
+                    ),
+                    MessageStatus::Failure,
+                    null,
+                ),
+            );
 
         $expected = new HtmlResponse('', 404);
 

@@ -41,7 +41,9 @@ final readonly class AssignableRolesProvider
 
         /** @var QueryResult $result */
         $result = $this->messageBus->handle(
-            new FetchAssignableRolesQuery(actorRoleId: $actorRoleId),
+            new FetchAssignableRolesQuery(
+                actorRoleId: $actorRoleId,
+            ),
         );
 
         return Type\vec(Type\string())->assert($result->getResult());

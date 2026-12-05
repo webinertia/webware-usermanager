@@ -56,7 +56,9 @@ final class ProcessToggleUserActiveMiddlewareTest extends TestCase
                 return new EmptyResponse();
             });
 
-        $middleware = new ProcessToggleUserActiveMiddleware(messageBus: $bus);
+        $middleware = new ProcessToggleUserActiveMiddleware(
+            messageBus: $bus,
+        );
 
         $request = new ServerRequest()
             ->withMethod('POST')
@@ -87,7 +89,9 @@ final class ProcessToggleUserActiveMiddlewareTest extends TestCase
         $handler = $this->createStub(RequestHandlerInterface::class);
         $handler->method('handle')->willReturn(new EmptyResponse());
 
-        $middleware = new ProcessToggleUserActiveMiddleware(messageBus: $bus);
+        $middleware = new ProcessToggleUserActiveMiddleware(
+            messageBus: $bus,
+        );
 
         $request = new ServerRequest()
             ->withMethod('POST')

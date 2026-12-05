@@ -42,6 +42,8 @@ final class UserSchema
 
     public static function truncate(AdapterInterface $adapter): void
     {
-        $adapter->executeQuery(sql: sprintf('DELETE FROM `%s`', Schema::User->value));
+        $adapter->executeQuery(
+            sql: sprintf('DELETE FROM `%s`', Schema::User->value),
+        );
     }
 }

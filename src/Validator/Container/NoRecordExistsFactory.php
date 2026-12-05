@@ -43,11 +43,13 @@ final readonly class NoRecordExistsFactory
         /** @var Adapter $adapter */
         $adapter = $container->get(AdapterInterface::class);
 
-        return new NoRecordExists(options: [
-            'adapter' => $adapter,
-            'table'   => 'user',
-            'field'   => 'email',
-            ...($options ?? []),
-        ]);
+        return new NoRecordExists(
+            options: [
+                'adapter' => $adapter,
+                'table'   => 'user',
+                'field'   => 'email',
+                ...($options ?? []),
+            ],
+        );
     }
 }

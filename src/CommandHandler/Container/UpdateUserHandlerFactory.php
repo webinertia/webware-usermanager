@@ -18,6 +18,8 @@ final class UpdateUserHandlerFactory
      */
     public function __invoke(ContainerInterface $container): UpdateUserHandler
     {
-        return new UpdateUserHandler(users: $container->get(UserRepositoryInterface::class));
+        return new UpdateUserHandler(
+            users: $container->get(UserRepositoryInterface::class),
+        );
     }
 }

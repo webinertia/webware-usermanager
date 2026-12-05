@@ -40,7 +40,9 @@ final class UpdateUserModalHandlerTest extends TestCase
             ])
             ->willReturn('<form>');
 
-        $handler = new UpdateUserModalHandler(template: $template);
+        $handler = new UpdateUserModalHandler(
+            template: $template,
+        );
 
         $request = new ServerRequest()->withAttribute(UpdateUserModalMiddleware::class, [
             'user'            => $user,
@@ -60,7 +62,9 @@ final class UpdateUserModalHandlerTest extends TestCase
         $template = $this->createMock(TemplateRendererInterface::class);
         $template->expects($this->never())->method('render');
 
-        $handler = new UpdateUserModalHandler(template: $template);
+        $handler = new UpdateUserModalHandler(
+            template: $template,
+        );
 
         $response = $handler->handle(new ServerRequest());
 
@@ -73,7 +77,9 @@ final class UpdateUserModalHandlerTest extends TestCase
         $template = $this->createMock(TemplateRendererInterface::class);
         $template->expects($this->never())->method('render');
 
-        $handler = new UpdateUserModalHandler(template: $template);
+        $handler = new UpdateUserModalHandler(
+            template: $template,
+        );
 
         $request = new ServerRequest()->withAttribute(UpdateUserModalMiddleware::class, [
             'user'            => null,
