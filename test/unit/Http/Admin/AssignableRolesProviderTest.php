@@ -33,7 +33,9 @@ final class AssignableRolesProviderTest extends TestCase
                 static fn(FetchAssignableRolesQuery $query): bool => 'Administrator' === $query->actorRoleId,
             ))
             ->willReturn(new QueryResult(
-                new FetchAssignableRolesQuery(actorRoleId: 'Administrator'),
+                new FetchAssignableRolesQuery(
+                    actorRoleId: 'Administrator',
+                ),
                 MessageStatus::Success,
                 ['Administrator', 'Member'],
             ));
@@ -48,7 +50,9 @@ final class AssignableRolesProviderTest extends TestCase
     {
         $bus = $this->createStub(MessageBusInterface::class);
         $bus->method('handle')->willReturn(new QueryResult(
-            new FetchAssignableRolesQuery(actorRoleId: 'Administrator'),
+            new FetchAssignableRolesQuery(
+                actorRoleId: 'Administrator',
+            ),
             MessageStatus::Success,
             [1, 2],
         ));

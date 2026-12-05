@@ -17,7 +17,9 @@ final class FetchUserByEmailQueryTest extends TestCase
     #[Test]
     public function constructorAssignsEmail(): void
     {
-        $query = new FetchUserByEmailQuery(email: 'jane@example.com');
+        $query = new FetchUserByEmailQuery(
+            email: 'jane@example.com',
+        );
 
         self::assertSame('jane@example.com', $query->email);
     }

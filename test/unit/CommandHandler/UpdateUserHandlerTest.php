@@ -23,7 +23,9 @@ final class UpdateUserHandlerTest extends TestCase
     #[Test]
     public function returnsFailureWhenUpdateThrows(): void
     {
-        $user = new User(id: 1);
+        $user = new User(
+            id: 1,
+        );
 
         $users = $this->createMock(UserRepositoryInterface::class);
         $users->method('findById')->willReturn($user);
@@ -44,7 +46,9 @@ final class UpdateUserHandlerTest extends TestCase
         $users = $this->createStub(UserRepositoryInterface::class);
         $users->method('findById')->willReturn(null);
 
-        $result = new UpdateUserHandler($users)->handle($this->command(id: 999));
+        $result = new UpdateUserHandler($users)->handle($this->command(
+            id: 999,
+        ));
 
         static::assertSame(MessageStatus::Failure, $result->getStatus());
         static::assertSame('User not found.', $result->getResult());
@@ -53,7 +57,9 @@ final class UpdateUserHandlerTest extends TestCase
     #[Test]
     public function updatesUserAndReturnsSuccess(): void
     {
-        $user = new User(id: 1);
+        $user = new User(
+            id: 1,
+        );
 
         $users = $this->createMock(UserRepositoryInterface::class);
         $users->method('findById')->willReturn($user);

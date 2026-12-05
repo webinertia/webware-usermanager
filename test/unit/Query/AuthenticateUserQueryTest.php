@@ -34,7 +34,9 @@ final class AuthenticateUserQueryTest extends TestCase
     #[Test]
     public function passwordDefaultsToNull(): void
     {
-        $query = new AuthenticateUserQuery(credential: 'jane@example.com');
+        $query = new AuthenticateUserQuery(
+            credential: 'jane@example.com',
+        );
 
         self::assertSame('jane@example.com', $query->credential);
         self::assertNull($query->password);

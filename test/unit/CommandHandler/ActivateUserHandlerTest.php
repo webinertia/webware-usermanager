@@ -28,7 +28,9 @@ final class ActivateUserHandlerTest extends TestCase
             ->with(7, ['active' => 1, 'verificationToken' => null, 'tokenCreatedAt' => null])
             ->willReturn(1);
 
-        $result = new ActivateUserHandler($users)->handle(new ActivateUserCommand(id: 7));
+        $result = new ActivateUserHandler($users)->handle(new ActivateUserCommand(
+            id: 7,
+        ));
 
         static::assertSame(MessageStatus::Success, $result->getStatus());
         static::assertSame(1, $result->getResult());

@@ -28,7 +28,14 @@ final class UserListMiddlewareTest extends TestCase
     #[Test]
     public function attachesTheFetchedUsersToTheRequest(): void
     {
-        $users = [new User(id: 1), new User(id: 2)];
+        $users = [
+            new User(
+                id: 1,
+            ),
+            new User(
+                id: 2,
+            ),
+        ];
 
         $messageBus = $this->createMock(MessageBusInterface::class);
         $messageBus
@@ -51,7 +58,9 @@ final class UserListMiddlewareTest extends TestCase
                 },
             );
 
-        $middleware = new UserListMiddleware(messageBus: $messageBus);
+        $middleware = new UserListMiddleware(
+            messageBus: $messageBus,
+        );
 
         $response = $middleware->process(new ServerRequest(), $handler);
 
@@ -70,7 +79,9 @@ final class UserListMiddlewareTest extends TestCase
         $handler = $this->createStub(RequestHandlerInterface::class);
         $handler->method('handle')->willReturn($expected);
 
-        $middleware = new UserListMiddleware(messageBus: $messageBus);
+        $middleware = new UserListMiddleware(
+            messageBus: $messageBus,
+        );
 
         self::assertSame($expected, $middleware->process(new ServerRequest(), $handler));
     }

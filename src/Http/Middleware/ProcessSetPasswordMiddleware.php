@@ -63,7 +63,9 @@ final readonly class ProcessSetPasswordMiddleware implements MiddlewareInterface
             return $this->fail($request, $handler, 'Invalid verification link.');
         }
 
-        $result = $this->messageBus->handle(new FetchUserByVerificationTokenQuery(token: $token));
+        $result = $this->messageBus->handle(new FetchUserByVerificationTokenQuery(
+            token: $token,
+        ));
 
         if ($result->getStatus() === MessageStatus::Failure) {
             $this->audit('Set-password attempt with an invalid or already used token.');
@@ -195,7 +197,9 @@ final readonly class ProcessSetPasswordMiddleware implements MiddlewareInterface
             id          : (int) $user->id,
             passwordHash: $values['passwordHash'],
         ));
-        $this->messageBus->handle(new ActivateUserCommand(id: (int) $user->id));
+        $this->messageBus->handle(new ActivateUserCommand(
+            id: (int) $user->id,
+        ));
 
         $this->audit(
             "{$user->firstName} {$user->lastName} set a password and activated their account.",

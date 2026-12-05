@@ -22,7 +22,9 @@ final class FetchUserByVerificationTokenQueryTest extends TestCase
     {
         $token = bin2hex(random_bytes(16));
 
-        $query = new FetchUserByVerificationTokenQuery(token: $token);
+        $query = new FetchUserByVerificationTokenQuery(
+            token: $token,
+        );
 
         self::assertSame($token, $query->token);
     }

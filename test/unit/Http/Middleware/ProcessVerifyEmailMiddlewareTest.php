@@ -45,8 +45,16 @@ final class ProcessVerifyEmailMiddlewareTest extends TestCase
     #[Test]
     public function activatesUserAndAttachesCommandResult(): void
     {
-        $user          = new User(id: 3);
-        $commandResult = new CommandResult(new ActivateUserCommand(id: 3), MessageStatus::Success, 1);
+        $user = new User(
+            id: 3,
+        );
+        $commandResult = new CommandResult(
+            new ActivateUserCommand(
+                id: 3,
+            ),
+            MessageStatus::Success,
+            1,
+        );
 
         $bus = $this->createMock(MessageBusInterface::class);
         $bus
@@ -194,7 +202,9 @@ final class ProcessVerifyEmailMiddlewareTest extends TestCase
         $handler = $this->createMock(RequestHandlerInterface::class);
         $handler->expects($this->never())->method('handle');
 
-        $response = $this->middleware(bus: $bus)->process(
+        $response = $this->middleware(
+            bus: $bus,
+        )->process(
             new ServerRequest()->withAttribute('token', $token),
             $handler,
         );
@@ -228,7 +238,9 @@ final class ProcessVerifyEmailMiddlewareTest extends TestCase
         $bus = $this->createStub(MessageBusInterface::class);
         $bus->method('handle')
             ->willReturn(new QueryResult(
-                new FetchUserByVerificationTokenQuery(token: $token),
+                new FetchUserByVerificationTokenQuery(
+                    token: $token,
+                ),
                 MessageStatus::Failure,
                 null,
             ));
@@ -256,7 +268,9 @@ final class ProcessVerifyEmailMiddlewareTest extends TestCase
         $bus = $this->createStub(MessageBusInterface::class);
         $bus->method('handle')
             ->willReturn(new QueryResult(
-                new FetchUserByVerificationTokenQuery(token: $token),
+                new FetchUserByVerificationTokenQuery(
+                    token: $token,
+                ),
                 MessageStatus::Success,
                 $user,
             ));
@@ -275,9 +289,17 @@ final class ProcessVerifyEmailMiddlewareTest extends TestCase
     #[Test]
     public function treatsAgeEqualToTtlAsNotExpired(): void
     {
-        $token         = bin2hex(random_bytes(16));
-        $user          = new User(id: 3);
-        $commandResult = new CommandResult(new ActivateUserCommand(id: 3), MessageStatus::Success, 1);
+        $token = bin2hex(random_bytes(16));
+        $user  = new User(
+            id: 3,
+        );
+        $commandResult = new CommandResult(
+            new ActivateUserCommand(
+                id: 3,
+            ),
+            MessageStatus::Success,
+            1,
+        );
 
         $bus = $this->createMock(MessageBusInterface::class);
         $bus

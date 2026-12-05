@@ -17,7 +17,9 @@ final class CheckUserActiveQueryTest extends TestCase
     #[Test]
     public function constructorAssignsId(): void
     {
-        $query = new CheckUserActiveQuery(id: 7);
+        $query = new CheckUserActiveQuery(
+            id: 7,
+        );
 
         self::assertSame(7, $query->id);
     }

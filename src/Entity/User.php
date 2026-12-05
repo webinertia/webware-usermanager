@@ -349,7 +349,9 @@ class User implements UserInterface
     public function __invoke(?array $withRowData = null): UserInterface
     {
         if (null !== $withRowData) {
-            return $this->populate(data: $withRowData);
+            return $this->populate(
+                data: $withRowData,
+            );
         }
 
         return new static();

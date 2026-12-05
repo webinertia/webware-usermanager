@@ -61,7 +61,9 @@ final readonly class ProcessVerifyEmailMiddleware implements MiddlewareInterface
             ));
         }
 
-        $result = $this->messageBus->handle(new FetchUserByVerificationTokenQuery(token: $token));
+        $result = $this->messageBus->handle(new FetchUserByVerificationTokenQuery(
+            token: $token,
+        ));
 
         if ($result->getStatus() === MessageStatus::Failure) {
             $this->audit('Email verification attempt with an invalid or already used token.');
@@ -99,7 +101,9 @@ final readonly class ProcessVerifyEmailMiddleware implements MiddlewareInterface
             );
         }
 
-        $commandResult = $this->messageBus->handle(new ActivateUserCommand(id: (int) $user->id));
+        $commandResult = $this->messageBus->handle(new ActivateUserCommand(
+            id: (int) $user->id,
+        ));
 
         $this->audit(
             "{$user->firstName} {$user->lastName} verified their email and activated their account.",

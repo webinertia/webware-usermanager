@@ -147,7 +147,9 @@ final class ProcessResendVerificationMiddlewareTest extends TestCase
         $bus = $this->createStub(MessageBusInterface::class);
         $bus->method('handle')
             ->willReturn(new QueryResult(
-                new FetchUserByEmailQuery(email: 'jane@example.com'),
+                new FetchUserByEmailQuery(
+                    email: 'jane@example.com',
+                ),
                 MessageStatus::Success,
                 new User(
                     id    : 7,
@@ -257,7 +259,9 @@ final class ProcessResendVerificationMiddlewareTest extends TestCase
         $bus = $this->createStub(MessageBusInterface::class);
         $bus->method('handle')
             ->willReturn(new QueryResult(
-                new FetchUserByEmailQuery(email: 'ghost@example.com'),
+                new FetchUserByEmailQuery(
+                    email: 'ghost@example.com',
+                ),
                 MessageStatus::Failure,
                 null,
             ));

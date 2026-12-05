@@ -55,7 +55,9 @@ final class UpdateUserHandlerTest extends TestCase
     #[Test]
     public function rendersTheListAndPushesTheListUrl(): void
     {
-        $users = [new User(id: 1)];
+        $users = [new User(
+            id: 1,
+        )];
 
         $template = $this->createMock(TemplateRendererInterface::class);
         $template
@@ -65,7 +67,9 @@ final class UpdateUserHandlerTest extends TestCase
             ->willReturn('<ul>');
 
         $handler = new UpdateUserHandler(
-            listHandler: new UserListHandler(template: $template),
+            listHandler: new UserListHandler(
+                template: $template,
+            ),
             listUrl    : self::LIST_URL,
         );
 
@@ -84,7 +88,9 @@ final class UpdateUserHandlerTest extends TestCase
         $template->method('render')->willReturn('<ul>');
 
         return new UpdateUserHandler(
-            listHandler: new UserListHandler(template: $template),
+            listHandler: new UserListHandler(
+                template: $template,
+            ),
             listUrl    : self::LIST_URL,
         );
     }

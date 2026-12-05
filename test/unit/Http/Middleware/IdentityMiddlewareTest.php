@@ -46,13 +46,23 @@ final class IdentityMiddlewareTest extends TestCase
             ->expects($this->once())
             ->method('handle')
             ->with(static::callback(static fn(CheckUserActiveQuery $query): bool => 5 === $query->id))
-            ->willReturn(new QueryResult(new CheckUserActiveQuery(id: 5), MessageStatus::Success, false));
+            ->willReturn(
+                new QueryResult(
+                    new CheckUserActiveQuery(
+                        id: 5,
+                    ),
+                    MessageStatus::Success,
+                    false,
+                ),
+            );
 
         $factoryData = null;
         $factory     = static function (array $data) use (&$factoryData): UserInterface {
             $factoryData = $data;
 
-            return new User(roleId: $data['roleId'] ?? null);
+            return new User(
+                roleId: $data['roleId'] ?? null,
+            );
         };
 
         $handler = $this->createStub(RequestHandlerInterface::class);
@@ -77,7 +87,9 @@ final class IdentityMiddlewareTest extends TestCase
         $factory     = static function (array $data) use (&$factoryData): UserInterface {
             $factoryData = $data;
 
-            return new User(roleId: $data['roleId'] ?? null);
+            return new User(
+                roleId: $data['roleId'] ?? null,
+            );
         };
 
         $capturedRequest = null;
@@ -118,9 +130,19 @@ final class IdentityMiddlewareTest extends TestCase
             ->expects($this->once())
             ->method('handle')
             ->with(static::callback(static fn(CheckUserActiveQuery $query): bool => 0 === $query->id))
-            ->willReturn(new QueryResult(new CheckUserActiveQuery(id: 0), MessageStatus::Success, true));
+            ->willReturn(
+                new QueryResult(
+                    new CheckUserActiveQuery(
+                        id: 0,
+                    ),
+                    MessageStatus::Success,
+                    true,
+                ),
+            );
 
-        $factory = static fn(array $data): UserInterface => new User(roleId: $data['roleId'] ?? null);
+        $factory = static fn(array $data): UserInterface => new User(
+            roleId: $data['roleId'] ?? null,
+        );
 
         $capturedRequest = null;
         $handler         = $this->createMock(RequestHandlerInterface::class);
@@ -157,7 +179,15 @@ final class IdentityMiddlewareTest extends TestCase
             ->expects($this->once())
             ->method('handle')
             ->with(static::callback(static fn(CheckUserActiveQuery $query): bool => 5 === $query->id))
-            ->willReturn(new QueryResult(new CheckUserActiveQuery(id: 5), MessageStatus::Success, true));
+            ->willReturn(
+                new QueryResult(
+                    new CheckUserActiveQuery(
+                        id: 5,
+                    ),
+                    MessageStatus::Success,
+                    true,
+                ),
+            );
 
         $factoryData = null;
         $factory     = static function (array $data) use (&$factoryData): UserInterface {
@@ -213,7 +243,9 @@ final class IdentityMiddlewareTest extends TestCase
         $factory     = static function (array $data) use (&$factoryData): UserInterface {
             $factoryData = $data;
 
-            return new User(roleId: $data['roleId'] ?? null);
+            return new User(
+                roleId: $data['roleId'] ?? null,
+            );
         };
 
         $identity = new IdentityMiddleware($this->createStub(MessageBusInterface::class), $factory);
@@ -243,7 +275,9 @@ final class IdentityMiddlewareTest extends TestCase
     #[Test]
     public function throwsWhenSessionMiddlewareIsNotPiped(): void
     {
-        $factory = static fn(array $data): UserInterface => new User(roleId: $data['roleId'] ?? null);
+        $factory = static fn(array $data): UserInterface => new User(
+            roleId: $data['roleId'] ?? null,
+        );
 
         $middleware = new IdentityMiddleware($this->createStub(MessageBusInterface::class), $factory);
 

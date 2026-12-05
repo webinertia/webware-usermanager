@@ -30,7 +30,9 @@ final class UserListHandlerTest extends TestCase
         $template = $this->createStub(TemplateRendererInterface::class);
         $template->method('render')->willReturn('<ul>');
 
-        $handler = new UserListHandler(template: $template);
+        $handler = new UserListHandler(
+            template: $template,
+        );
 
         $result  = new CommandResult($this->createStub(CommandInterface::class), MessageStatus::Success, null);
         $request = new ServerRequest()
@@ -49,7 +51,9 @@ final class UserListHandlerTest extends TestCase
         $template = $this->createStub(TemplateRendererInterface::class);
         $template->method('render')->willReturn('<ul>');
 
-        $handler = new UserListHandler(template: $template);
+        $handler = new UserListHandler(
+            template: $template,
+        );
 
         $result  = new CommandResult($this->createStub(CommandInterface::class), MessageStatus::Failure, null);
         $request = new ServerRequest()->withAttribute(CommandResult::class, $result);
@@ -69,7 +73,9 @@ final class UserListHandlerTest extends TestCase
             ->with('user::list-users', ['users' => []])
             ->willReturn('<ul>');
 
-        $handler = new UserListHandler(template: $template);
+        $handler = new UserListHandler(
+            template: $template,
+        );
 
         $response = $handler->handle(new ServerRequest());
 
@@ -79,7 +85,9 @@ final class UserListHandlerTest extends TestCase
     #[Test]
     public function rendersTheViewModelAttachedByTheMiddleware(): void
     {
-        $users = [new User(id: 1)];
+        $users = [new User(
+            id: 1,
+        )];
 
         $template = $this->createMock(TemplateRendererInterface::class);
         $template
@@ -88,7 +96,9 @@ final class UserListHandlerTest extends TestCase
             ->with('user::list-users', ['users' => $users])
             ->willReturn('<ul>');
 
-        $handler = new UserListHandler(template: $template);
+        $handler = new UserListHandler(
+            template: $template,
+        );
 
         $request = new ServerRequest()->withAttribute(UserListMiddleware::class, ['users' => $users]);
 

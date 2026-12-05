@@ -48,7 +48,9 @@ final class LoginHandlerTest extends TestCase
 
         $handler->handle(new ServerRequest()->withAttribute(
             UserInterface::class,
-            new User(roleId: Role::Guest->value),
+            new User(
+                roleId: Role::Guest->value,
+            ),
         ));
     }
 
@@ -101,7 +103,9 @@ final class LoginHandlerTest extends TestCase
         $request = new ServerRequest()
             ->withAttribute(
                 UserInterface::class,
-                new User(roleId: Role::Guest->value),
+                new User(
+                    roleId: Role::Guest->value,
+                ),
             )
             ->withAttribute(SystemMessengerInterface::class, $messenger);
 

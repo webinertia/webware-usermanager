@@ -72,7 +72,9 @@ final class SendVerificationEmailListenerTest extends TestCase
     public function linksToTheSetPasswordPageWhenTheAccountHasNoPasswordYet(): void
     {
         $dispatched = null;
-        $event      = $this->event(passwordSetRequired: 1);
+        $event      = $this->event(
+            passwordSetRequired: 1,
+        );
 
         $messageBus = $this->createStub(MessageBusInterface::class);
         $messageBus

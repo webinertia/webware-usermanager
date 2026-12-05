@@ -33,7 +33,9 @@ trait MessageBusDoublesTrait
                 static fn(FetchAssignableRolesQuery $query): bool => $actorRoleId === $query->actorRoleId,
             ))
             ->willReturn(new QueryResult(
-                new FetchAssignableRolesQuery(actorRoleId: $actorRoleId),
+                new FetchAssignableRolesQuery(
+                    actorRoleId: $actorRoleId,
+                ),
                 MessageStatus::Success,
                 $roles,
             ));

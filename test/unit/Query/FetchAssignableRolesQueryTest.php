@@ -18,7 +18,9 @@ final class FetchAssignableRolesQueryTest extends TestCase
     #[Test]
     public function constructorAssignsActorRoleId(): void
     {
-        $query = new FetchAssignableRolesQuery(actorRoleId: Role::Administrator->value);
+        $query = new FetchAssignableRolesQuery(
+            actorRoleId: Role::Administrator->value,
+        );
 
         self::assertSame(Role::Administrator->value, $query->actorRoleId);
     }

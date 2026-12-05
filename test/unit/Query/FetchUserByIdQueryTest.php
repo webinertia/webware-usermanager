@@ -17,7 +17,9 @@ final class FetchUserByIdQueryTest extends TestCase
     #[Test]
     public function constructorAssignsId(): void
     {
-        $query = new FetchUserByIdQuery(id: 7);
+        $query = new FetchUserByIdQuery(
+            id: 7,
+        );
 
         self::assertSame(7, $query->id);
     }
