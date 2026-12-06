@@ -24,7 +24,7 @@
     "require": {
         "php": "~8.4.1 || ~8.5.0 || ~8.6.0",
         "fig/http-message-util": "^1.1",
-        "laminas/laminas-diactoros": "^3.8",
+        "laminas/laminas-diactoros": "^3.10.1",
         "laminas/laminas-filter": "^3.0",
         "laminas/laminas-inputfilter": "3.0.x-dev",
         "laminas/laminas-permissions-acl": "^2.16",
