@@ -37,7 +37,9 @@ final class UserSchema
     public function dropTables(): array
     {
         return [
-            new DropTable(table: new TableIdentifier(Schema::User->value))->ifExists(),
+            new DropTable(
+                table: new TableIdentifier(Schema::User->value),
+            )->ifExists(),
         ];
     }
 
@@ -46,13 +48,17 @@ final class UserSchema
      */
     public function userTable(): CreateTable
     {
-        $table = new CreateTable(table: new TableIdentifier(Schema::User->value))->ifNotExists();
+        $table = new CreateTable(
+            table: new TableIdentifier(Schema::User->value),
+        )->ifNotExists();
 
         $table->addColumn(
             new Integer(
                 name    : 'id',
                 nullable: false,
-            )->setOptions(options: ['unsigned' => true, 'autoincrement' => true]),
+            )->setOptions(
+                options: ['unsigned' => true, 'autoincrement' => true],
+            ),
         );
         $table->addColumn(new Varchar(
             name    : 'roleId',
@@ -75,7 +81,9 @@ final class UserSchema
             new Varchar(
                 name  : 'passwordHash',
                 length: 255,
-            )->setOptions(options: ['comment' => 'bcrypt hash; never store plain text']),
+            )->setOptions(
+                options: ['comment' => 'bcrypt hash; never store plain text'],
+            ),
         );
         $table->addColumn(new TinyInteger(
             name    : 'active',
@@ -100,27 +108,41 @@ final class UserSchema
             new Datetime(
                 name    : 'createdAt',
                 nullable: false,
-                default : new ArgLiteral(literal: 'CURRENT_TIMESTAMP'),
+                default : new ArgLiteral(
+                    literal: 'CURRENT_TIMESTAMP',
+                ),
             ),
         );
         $table->addColumn(
             new Json(
                 name    : 'details',
                 nullable: true,
-            )->setOptions(options: ['comment' => 'Plugin extension data as JSON']),
+            )->setOptions(
+                options: ['comment' => 'Plugin extension data as JSON'],
+            ),
         );
 
-        $table->addConstraint(new PrimaryKey(columns: 'id'));
+        $table->addConstraint(new PrimaryKey(
+            columns: 'id',
+        ));
         $table->addConstraint(new UniqueKey(
             columns: 'email',
             name   : 'uq_user_email',
         ));
 
-        $table->setOptions(options: [
-            'engine'          => new Literal(literal: 'InnoDB'),
-            'default charset' => new Literal(literal: 'utf8mb4'),
-            'collate'         => new Literal(literal: 'utf8mb4_0900_ai_ci'),
-        ]);
+        $table->setOptions(
+            options: [
+                'engine'          => new Literal(
+                    literal: 'InnoDB',
+                ),
+                'default charset' => new Literal(
+                    literal: 'utf8mb4',
+                ),
+                'collate'         => new Literal(
+                    literal: 'utf8mb4_0900_ai_ci',
+                ),
+            ],
+        );
 
         return $table;
     }

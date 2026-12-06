@@ -44,7 +44,9 @@ final class AssignableRoleValidator extends AbstractValidator
             );
 
         if (! $isAssignable) {
-            $this->error(messageKey: self::NOT_ASSIGNABLE);
+            $this->error(
+                messageKey: self::NOT_ASSIGNABLE,
+            );
 
             return false;
         }

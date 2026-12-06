@@ -18,6 +18,8 @@ final class ToggleUserActiveHandlerFactory
      */
     public function __invoke(ContainerInterface $container): ToggleUserActiveHandler
     {
-        return new ToggleUserActiveHandler(template: $container->get(TemplateRendererInterface::class));
+        return new ToggleUserActiveHandler(
+            template: $container->get(TemplateRendererInterface::class),
+        );
     }
 }

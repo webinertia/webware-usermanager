@@ -116,8 +116,9 @@ final class ProcessSetPasswordMiddlewareTest extends TestCase
     public function rejectsAMissingToken(): void
     {
         $request = $this->process(
-            bus    : $this->createStub(MessageBusInterface::class),
-            request: new ServerRequest(),
+            bus       : $this->createStub(MessageBusInterface::class),
+            request   : new ServerRequest(),
+            dispatcher: $this->dispatcherExpecting('Set-password attempt without a token.'),
         );
 
         static::assertSame(
@@ -132,8 +133,11 @@ final class ProcessSetPasswordMiddlewareTest extends TestCase
         $token = bin2hex(random_bytes(16));
 
         $request = $this->process(
-            bus    : $this->busReturning(new User(id: 4)),
-            request: new ServerRequest()->withAttribute('token', $token),
+            bus       : $this->busReturning(new User(
+                id: 4,
+            )),
+            request   : new ServerRequest()->withAttribute('token', $token),
+            dispatcher: $this->dispatcherExpecting('Set-password attempt for an account that already has a password.'),
         );
 
         static::assertSame(
@@ -170,14 +174,17 @@ final class ProcessSetPasswordMiddlewareTest extends TestCase
 
         $bus = $this->createStub(MessageBusInterface::class);
         $bus->method('handle')->willReturn(new QueryResult(
-            new FetchUserByVerificationTokenQuery(token: $token),
+            new FetchUserByVerificationTokenQuery(
+                token: $token,
+            ),
             MessageStatus::Failure,
             null,
         ));
 
         $request = $this->process(
-            bus    : $bus,
-            request: new ServerRequest()->withAttribute('token', $token),
+            bus       : $bus,
+            request   : new ServerRequest()->withAttribute('token', $token),
+            dispatcher: $this->dispatcherExpecting('Set-password attempt with an invalid or already used token.'),
         );
 
         static::assertSame(
@@ -339,6 +346,22 @@ final class ProcessSetPasswordMiddlewareTest extends TestCase
         );
 
         return $bus;
+    }
+
+    private function dispatcherExpecting(string $message): EventDispatcherInterface
+    {
+        $dispatcher = $this->createMock(EventDispatcherInterface::class);
+        $dispatcher
+            ->expects($this->once())
+            ->method('dispatch')
+            ->with(static::callback(
+                static fn(LogEvent $event): bool => (
+                    LogChannel::Security === $event->getChannel()
+                    && $message === $event->getMessage()
+                ),
+            ));
+
+        return $dispatcher;
     }
 
     private function flaggedUser(): User

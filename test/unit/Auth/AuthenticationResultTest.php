@@ -19,7 +19,9 @@ final class AuthenticationResultTest extends TestCase
     #[Test]
     public function constructorAssignsStatusAndUser(): void
     {
-        $user = new User(id: 1);
+        $user = new User(
+            id: 1,
+        );
 
         $result = new AuthenticationResult(AuthenticationStatus::Success, $user);
 

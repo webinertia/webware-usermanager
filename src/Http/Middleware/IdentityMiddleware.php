@@ -57,7 +57,11 @@ final class IdentityMiddleware implements MiddlewareInterface
             $user = ($this->userFactory)(['roleId' => Role::Guest->value]);
         } else {
             /** @var bool $check */
-            $check = $this->messageBus->handle(new CheckUserActiveQuery(id: (int) ($userInfo['id'] ?? 0)))->getResult();
+            $check = $this->messageBus
+                ->handle(new CheckUserActiveQuery(
+                    id: (int) ($userInfo['id'] ?? 0),
+                ))
+                ->getResult();
 
             if ($check) {
                 $user = ($this->userFactory)($userInfo);

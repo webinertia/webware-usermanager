@@ -74,7 +74,9 @@ final class CreateUserDataFilterTest extends TestCase
             ->with('jane@example.com')
             ->willReturn(true);
 
-        $result = $this->filter(uniqueness: $uniqueness)->validate($this->validData());
+        $result = $this->filter(
+            uniqueness: $uniqueness,
+        )->validate($this->validData());
 
         self::assertTrue($result->valid());
     }
@@ -102,7 +104,9 @@ final class CreateUserDataFilterTest extends TestCase
     {
         $options = null;
 
-        $result = $this->filter(capturedOptions: $options)->validate($this->validData());
+        $result = $this->filter(
+            capturedOptions: $options,
+        )->validate($this->validData());
 
         self::assertTrue($result->valid());
         self::assertSame(
@@ -170,7 +174,9 @@ final class CreateUserDataFilterTest extends TestCase
             ->method('isValid')
             ->willReturn(false);
 
-        $result = $this->filter(uniqueness: $uniqueness)->validate($this->validData());
+        $result = $this->filter(
+            uniqueness: $uniqueness,
+        )->validate($this->validData());
 
         self::assertFalse($result->valid());
         self::assertArrayHasKey('email', $result->getMessages());

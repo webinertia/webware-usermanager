@@ -16,6 +16,7 @@ use WebwareTest\UserManager\Support\InputFilterHelper;
 use function bin2hex;
 use function random_bytes;
 use function random_int;
+use function str_repeat;
 
 #[CoversClass(SetPasswordDataFilter::class)]
 #[CoversMethod(SetPasswordDataFilter::class, 'init')]
@@ -41,6 +42,22 @@ final class SetPasswordDataFilterTest extends TestCase
             'passwordHash'        => ['field' => 'passwordHash'],
             'confirmPasswordHash' => ['field' => 'confirmPasswordHash'],
         ];
+    }
+
+    #[Test]
+    public function acceptsAPasswordOfTheMaximumLength(): void
+    {
+        $password = str_repeat(
+            string: 'a',
+            times : 255,
+        );
+
+        $result = InputFilterHelper::setPasswordDataFilter()->validate([
+            'passwordHash'        => $password,
+            'confirmPasswordHash' => $password,
+        ]);
+
+        static::assertTrue($result->valid());
     }
 
     #[Test]
@@ -70,6 +87,22 @@ final class SetPasswordDataFilterTest extends TestCase
     }
 
     #[Test]
+    public function rejectsAPasswordOverTheMaximumLength(): void
+    {
+        $password = str_repeat(
+            string: 'a',
+            times : 256,
+        );
+
+        $result = InputFilterHelper::setPasswordDataFilter()->validate([
+            'passwordHash'        => $password,
+            'confirmPasswordHash' => $password,
+        ]);
+
+        static::assertFalse($result->valid());
+    }
+
+    #[Test]
     public function rejectsMismatchedPasswords(): void
     {
         $result = InputFilterHelper::setPasswordDataFilter()->validate([
@@ -81,6 +114,25 @@ final class SetPasswordDataFilterTest extends TestCase
         static::assertSame(
             ['notSame' => 'Passwords do not match.'],
             $result->getMessages()->toArray()['confirmPasswordHash'],
+        );
+    }
+
+    #[Test]
+    public function reportsTheConfiguredMinimumLengthMessage(): void
+    {
+        $password = str_repeat(
+            string: 'a',
+            times : 11,
+        );
+
+        $result = InputFilterHelper::setPasswordDataFilter()->validate([
+            'passwordHash'        => $password,
+            'confirmPasswordHash' => $password,
+        ]);
+
+        static::assertSame(
+            ['stringLengthTooShort' => 'Your password must be at least 12 characters long.'],
+            $result->getMessages()->toArray()['passwordHash'],
         );
     }
 
@@ -98,6 +150,9 @@ final class SetPasswordDataFilterTest extends TestCase
 
         unset($data[$field]);
 
-        static::assertFalse(InputFilterHelper::setPasswordDataFilter()->validate($data)->valid());
+        $result = InputFilterHelper::setPasswordDataFilter()->validate($data);
+
+        static::assertFalse($result->valid());
+        static::assertArrayHasKey($field, $result->getMessages()->toArray());
     }
 }

@@ -37,7 +37,9 @@ final class ToggleUserActiveHandlerTest extends TestCase
             ->with('user::partials/user-row', ['user' => $user, 'layout' => false, 'body' => false])
             ->willReturn('<tr>');
 
-        $handler = new ToggleUserActiveHandler(template: $template);
+        $handler = new ToggleUserActiveHandler(
+            template: $template,
+        );
 
         $result  = new CommandResult($this->createStub(CommandInterface::class), MessageStatus::Success, $user);
         $request = new ServerRequest()->withAttribute(CommandResult::class, $result);
@@ -52,7 +54,9 @@ final class ToggleUserActiveHandlerTest extends TestCase
     #[Test]
     public function returnsNotFoundWhenResultIsNotAUser(): void
     {
-        $handler = new ToggleUserActiveHandler(template: $this->createStub(TemplateRendererInterface::class));
+        $handler = new ToggleUserActiveHandler(
+            template: $this->createStub(TemplateRendererInterface::class),
+        );
 
         $result  = new CommandResult($this->createStub(CommandInterface::class), MessageStatus::Success, 'not-a-user');
         $request = new ServerRequest()->withAttribute(CommandResult::class, $result);
@@ -65,7 +69,9 @@ final class ToggleUserActiveHandlerTest extends TestCase
     #[Test]
     public function returnsUnprocessableOnFailure(): void
     {
-        $handler = new ToggleUserActiveHandler(template: $this->createStub(TemplateRendererInterface::class));
+        $handler = new ToggleUserActiveHandler(
+            template: $this->createStub(TemplateRendererInterface::class),
+        );
 
         $result  = new CommandResult($this->createStub(CommandInterface::class), MessageStatus::Failure, null);
         $request = new ServerRequest()->withAttribute(CommandResult::class, $result);
@@ -78,7 +84,9 @@ final class ToggleUserActiveHandlerTest extends TestCase
     #[Test]
     public function returnsUnprocessableWhenNoResultPresent(): void
     {
-        $handler = new ToggleUserActiveHandler(template: $this->createStub(TemplateRendererInterface::class));
+        $handler = new ToggleUserActiveHandler(
+            template: $this->createStub(TemplateRendererInterface::class),
+        );
 
         $response = $handler->handle(new ServerRequest());
 

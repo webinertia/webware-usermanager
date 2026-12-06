@@ -55,7 +55,9 @@ final class LoginMiddlewareTest extends TestCase
         $handler = $this->createMock(RequestHandlerInterface::class);
         $handler->expects($this->once())->method('handle')->willReturn(new EmptyResponse());
 
-        $middleware = $this->middleware(messageBus: $messageBus);
+        $middleware = $this->middleware(
+            messageBus: $messageBus,
+        );
 
         $request = new ServerRequest()
             ->withMethod('POST')
@@ -88,7 +90,9 @@ final class LoginMiddlewareTest extends TestCase
         $handler = $this->createMock(RequestHandlerInterface::class);
         $handler->expects($this->once())->method('handle')->willReturn(new EmptyResponse());
 
-        $middleware = $this->middleware(messageBus: $messageBus);
+        $middleware = $this->middleware(
+            messageBus: $messageBus,
+        );
 
         $request = new ServerRequest()
             ->withMethod('POST')
@@ -199,7 +203,9 @@ final class LoginMiddlewareTest extends TestCase
         $session->expects($this->once())->method('set')->with(UserInterface::class, $user->toArray());
         $session->expects($this->once())->method('regenerate')->willReturnSelf();
 
-        $middleware = $this->middleware(messageBus: $messageBus);
+        $middleware = $this->middleware(
+            messageBus: $messageBus,
+        );
 
         $request = new ServerRequest()
             ->withMethod('POST')

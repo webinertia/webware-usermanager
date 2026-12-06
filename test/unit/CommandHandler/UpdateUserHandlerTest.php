@@ -23,7 +23,9 @@ final class UpdateUserHandlerTest extends TestCase
     #[Test]
     public function returnsFailureWhenUpdateThrows(): void
     {
-        $user = new User(id: 1);
+        $user = new User(
+            id: 1,
+        );
 
         $users = $this->createMock(UserRepositoryInterface::class);
         $users->method('findById')->willReturn($user);
@@ -44,7 +46,9 @@ final class UpdateUserHandlerTest extends TestCase
         $users = $this->createStub(UserRepositoryInterface::class);
         $users->method('findById')->willReturn(null);
 
-        $result = new UpdateUserHandler($users)->handle($this->command(id: 999));
+        $result = new UpdateUserHandler($users)->handle($this->command(
+            id: 999,
+        ));
 
         static::assertSame(MessageStatus::Failure, $result->getStatus());
         static::assertSame('User not found.', $result->getResult());
@@ -53,7 +57,9 @@ final class UpdateUserHandlerTest extends TestCase
     #[Test]
     public function updatesUserAndReturnsSuccess(): void
     {
-        $user = new User(id: 1);
+        $user = new User(
+            id: 1,
+        );
 
         $users = $this->createMock(UserRepositoryInterface::class);
         $users->method('findById')->willReturn($user);
@@ -74,7 +80,35 @@ final class UpdateUserHandlerTest extends TestCase
         static::assertSame(MessageStatus::Success, $result->getStatus());
     }
 
-    private function command(int $id = 1): UpdateUserCommand
+    #[Test]
+    public function writesZeroForAnInactiveUser(): void
+    {
+        $user = new User(
+            id: 1,
+        );
+
+        $users = $this->createMock(UserRepositoryInterface::class);
+        $users->method('findById')->willReturn($user);
+        $users
+            ->expects($this->once())
+            ->method('update')
+            ->with(1, [
+                'firstName' => 'Jane',
+                'lastName'  => 'Smith',
+                'email'     => 'jane@example.com',
+                'roleId'    => 'Member',
+                'active'    => 0,
+            ])
+            ->willReturn(1);
+
+        $result = new UpdateUserHandler($users)->handle($this->command(
+            active: false,
+        ));
+
+        static::assertSame(MessageStatus::Success, $result->getStatus());
+    }
+
+    private function command(int $id = 1, bool $active = true): UpdateUserCommand
     {
         return new UpdateUserCommand(
             id       : $id,
@@ -82,7 +116,7 @@ final class UpdateUserHandlerTest extends TestCase
             lastName : 'Smith',
             email    : 'jane@example.com',
             roleId   : 'Member',
-            active   : true,
+            active   : $active,
         );
     }
 }
