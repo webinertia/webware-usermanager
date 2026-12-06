@@ -20,9 +20,9 @@ use Webware\MessageBus\MessageInterface;
 use Webware\MessageBus\MessageStatus;
 use Webware\MessageBus\Query\QueryResult;
 use Webware\UserManager\Http\Admin\AssignableRolesProvider;
+use Webware\UserManager\Http\Admin\Handler\CreateUserHandler;
 use Webware\UserManager\Http\Admin\Middleware\ProcessCreateUserMiddleware;
-use Webware\UserManager\Http\Admin\RequestHandler\CreateUserHandler;
-use Webware\UserManager\Http\RequestHandler\UserListHandler;
+use Webware\UserManager\Http\Handler\UserListHandler;
 use Webware\UserManager\Query\FetchAssignableRolesQuery;
 use WebwareTest\UserManager\Support\InputFilterHelper;
 

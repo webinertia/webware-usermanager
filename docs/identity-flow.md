@@ -170,8 +170,8 @@ Notes:
 | `src/Http/Middleware/Container/IdentityMiddlewareFactory.php` | Wires `MessageBusInterface` + the `UserInterface::class` callable |
 | `src/Http/Middleware/LoginMiddleware.php` | Credential POST handling, session write + regenerate, redirect |
 | `src/Http/Middleware/Container/LoginMiddlewareFactory.php` | Wires bus, the configured field names, `post_login_redirect` |
-| `src/Http/RequestHandler/LoginHandler.php` | Renders the login form; redirects when already authenticated |
-| `src/Http/RequestHandler/LogoutHandler.php` | Clears the session, redirects to login |
+| `src/Http/Handler/LoginHandler.php` | Renders the login form; redirects when already authenticated |
+| `src/Http/Handler/LogoutHandler.php` | Clears the session, redirects to login |
 | `src/Container/UserFactory.php` | `UserInterface::class` callable: non-empty dict assert, then `populate()` |
 | `src/Query/AuthenticateUserQuery.php` / `src/QueryHandler/AuthenticateUserHandler.php` | Login query + handler: resolves the outcome, applies the account-state policy, dispatches one security-channel `LogEvent` per attempt. Returns `MessageStatus::Failure` for every attempt that must not establish a session (invalid credentials, inactive account) with `AuthenticationResult::status` carrying the reason; `Success` only when a session may be written |
 | `src/Query/CheckUserActiveQuery.php` / `src/QueryHandler/CheckUserActiveHandler.php` | Identity status query + handler |
