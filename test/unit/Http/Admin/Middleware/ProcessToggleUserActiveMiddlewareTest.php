@@ -101,4 +101,30 @@ final class ProcessToggleUserActiveMiddlewareTest extends TestCase
 
         self::assertInstanceOf(EmptyResponse::class, $response);
     }
+
+    #[Test]
+    public function processPostIsCallableFromOutsideTheMiddleware(): void
+    {
+        $bus = $this->createStub(MessageBusInterface::class);
+        $bus->method('handle')->willReturnCallback(
+            static fn(MessageInterface $message): CommandResult => new CommandResult(
+                $message,
+                MessageStatus::Success,
+                null,
+            ),
+        );
+
+        $handler = $this->createStub(RequestHandlerInterface::class);
+        $handler->method('handle')->willReturn(new EmptyResponse());
+
+        $middleware = new ProcessToggleUserActiveMiddleware(
+            messageBus: $bus,
+        );
+
+        $request = new ServerRequest()
+            ->withMethod('POST')
+            ->withAttribute('id', '42');
+
+        self::assertInstanceOf(EmptyResponse::class, $middleware->processPost($request, $handler));
+    }
 }

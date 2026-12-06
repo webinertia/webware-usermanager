@@ -140,6 +140,7 @@ final class ProcessCreateUserMiddlewareTest extends TestCase
         self::assertSame('jane@example.com', $captured->email);
         self::assertSame('Member', $captured->roleId);
         self::assertFalse($captured->active);
+        self::assertSame(1, $captured->passwordSetRequired);
         self::assertNotSame('', $captured->verificationToken);
 
         $state = $capturedRequest?->getAttribute(CreateUserState::class);

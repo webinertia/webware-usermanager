@@ -66,6 +66,12 @@ final class CreateUserCommandTest extends TestCase
     }
 
     #[Test]
+    public function passwordSetRequiredDefaultsToZero(): void
+    {
+        static::assertSame(0, $this->command()->passwordSetRequired);
+    }
+
+    #[Test]
     public function roleIdAcceptsRoleName(): void
     {
         $command = $this->command(

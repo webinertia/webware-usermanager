@@ -67,15 +67,13 @@ final class UpdateUserModalMiddlewareTest extends TestCase
         $messageBus = $this->createStub(MessageBusInterface::class);
         $messageBus
             ->method('handle')
-            ->willReturn(
-                new QueryResult(
-                    new FetchUserByIdQuery(
-                        id: 99,
-                    ),
-                    MessageStatus::Failure,
-                    null,
-                ),
-            );
+            ->willReturnCallback(static function (MessageInterface $message): QueryResult {
+                if ($message instanceof FetchAssignableRolesQuery) {
+                    return new QueryResult($message, MessageStatus::Success, ['Member']);
+                }
+
+                return new QueryResult($message, MessageStatus::Failure, null);
+            });
 
         $attached = null;
 

@@ -40,6 +40,12 @@ use function random_bytes;
 final class UserTest extends TestCase
 {
     #[Test]
+    public function activeDefaultsToFalseWhenUnset(): void
+    {
+        static::assertFalse(new User()->active);
+    }
+
+    #[Test]
     public function constructorCastsActiveToBool(): void
     {
         static::assertTrue(new User(
@@ -91,6 +97,17 @@ final class UserTest extends TestCase
             new User(
                 roleId: 'Member',
             )->roleId,
+        );
+    }
+
+    #[Test]
+    public function detailsWrapANonJsonString(): void
+    {
+        static::assertSame(
+            ['plain text'],
+            new User(
+                details: 'plain text',
+            )->getDetails(),
         );
     }
 
@@ -176,6 +193,20 @@ final class UserTest extends TestCase
         static::assertNotSame($user, $instance);
         static::assertNull($instance->getOwnerId());
         static::assertSame(Role::Guest->value, $instance->getIdentity());
+    }
+
+    #[Test]
+    public function passwordSetRequiredDefaultsToFalseWhenUnset(): void
+    {
+        static::assertFalse(new User()->passwordSetRequired);
+    }
+
+    #[Test]
+    public function passwordSetRequiredIsCastToTrueFromAnInt(): void
+    {
+        static::assertTrue(new User(
+            passwordSetRequired: 1,
+        )->passwordSetRequired);
     }
 
     #[Test]
