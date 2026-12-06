@@ -254,7 +254,7 @@ it; do not work around it and do not edit `mago.toml`.
 
 **Repo:** `webware-usermanager`, branch `feat/admin-create-user-modal`, after T1, T3, T4 are merged.
 Read first, and follow as the pattern: `RouteProvider`, `Http/Admin/Middleware/ProcessUpdateUserMiddleware.php`,
-`Http/Admin/RequestHandler/{UpdateUserHandler,UpdateUserModalHandler,CreateUserHandler}.php` and their
+`Http/Admin/Handler/{UpdateUserHandler,UpdateUserModalHandler,CreateUserHandler}.php` and their
 factories, `Command/CreateUserCommand.php`, `CommandHandler/CreateUserHandler.php`, `Acl/RuleSeeds.php`,
 `templates/default/user/update-user-modal.phtml`.
 
@@ -270,7 +270,7 @@ Steps:
    `CreateUserHandler`. **Remove the `navigation` option** from `admin.user.create`.
 2. `Acl\RuleSeeds` and `ConfigProvider::getAclConfig()`: seed and register `admin.user.create.modal` exactly as
    `admin.user.update.modal` is. Update `RuleSeedsTest` and `ConfigProviderTest`.
-3. `Http\Admin\RequestHandler\CreateUserModalHandler` (+ factory in `…\Container\`): reads the actor from the
+3. `Http\Admin\Handler\CreateUserModalHandler` (+ factory in `…\Container\`): reads the actor from the
    request attribute `Webware\Core\UserInterface::class` (never `Mezzio\Authentication\UserInterface`), dispatches
    `FetchAssignableRolesQuery` on the bus (no actor ⇒ empty list), renders `user::create-user-modal` with
    `assignableRoles`.
@@ -288,7 +288,7 @@ Steps:
    try again.`
 6. `CommandHandler\CreateUserHandler`: dispatch `SendVerificationEmailEvent` **only when** the command is
    inactive. **No `try/catch`.**
-7. `Http\Admin\RequestHandler\CreateUserHandler` (+ factory): on a failed validation re-render
+7. `Http\Admin\Handler\CreateUserHandler` (+ factory): on a failed validation re-render
    `user::create-user-modal` with status **422** and `old` input; on success delegate to `UserListHandler` and
    add the `HX-Trigger: closeModal` header, using the same header mechanism `UserListHandler` uses.
 8. Template `templates/default/user/create-user-modal.phtml`: modal fragment, form `hx-post` to the create URL,
@@ -308,7 +308,7 @@ Found by review of the PR diff. Fix both; touch only the files named.
 
 **R1 - the success and failure outcomes never reach the handler.**
 `ProcessCreateUserMiddleware` attaches only the `CommandResult::class` request attribute (which
-`NotificationMiddleware` reads). `Http\Admin\RequestHandler\CreateUserHandler` reads the outcome from
+`NotificationMiddleware` reads). `Http\Admin\Handler\CreateUserHandler` reads the outcome from
 `CreateUserState::$result`, and no `CreateUserState` is attached on the dispatch path. Result: a successful
 create re-renders the form with 200 instead of returning the list with `HX-Trigger: closeModal`, and a failed
 command returns 200 with an empty role list instead of 500.
@@ -329,7 +329,7 @@ The form posts with `hx-target="main"`, so a failure response (the modal fragmen
 Also, `CreateUserModalHandler` renders with `'layout' => false, 'body' => false`, but the POST handler's failure
 render does not.
 
-1. `src/Http/Admin/RequestHandler/CreateUserHandler.php`: on the 422 and 500 responses add the headers
+1. `src/Http/Admin/Handler/CreateUserHandler.php`: on the 422 and 500 responses add the headers
    `HX-Retarget: #sharedModalDialog` and `HX-Reswap: innerHTML` (use the `Webware\Htmx\Response\Header` enum
    cases if they exist; if they do not, stop and report which cases exist), and pass `'layout' => false,
    'body' => false` to the template exactly as `CreateUserModalHandler` does. The success response is unchanged.
@@ -369,8 +369,8 @@ not displayed and is rejected server-side, on create and on edit alike.**
 and one test per new class.
 **Files (edit):** `src/Http/Admin/Middleware/ProcessCreateUserMiddleware.php` (+ factory),
 `src/Http/Admin/Middleware/ProcessUpdateUserMiddleware.php` (+ factory),
-`src/Http/Admin/RequestHandler/CreateUserModalHandler.php` (+ factory),
-`src/Http/Admin/RequestHandler/UpdateUserModalHandler.php` (+ factory), `src/InputFilter/UpdateUserDataFilter.php`,
+`src/Http/Admin/Handler/CreateUserModalHandler.php` (+ factory),
+`src/Http/Admin/Handler/UpdateUserModalHandler.php` (+ factory), `src/InputFilter/UpdateUserDataFilter.php`,
 `src/InputFilter/CreateUserDataFilter.php`, `src/ConfigProvider.php`, `templates/default/user/update-user-modal.phtml`,
 `templates/default/user/create-user-modal.phtml`, and the matching existing tests.
 

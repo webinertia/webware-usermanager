@@ -166,16 +166,16 @@ final class ConfigProvider
             'factories'  => [
                 // Registers the user factory under our own interface key.
                 UserInterface::class                      => Container\UserFactory::class,
-                Http\Admin\RequestHandler\CreateUserHandler::class =>
-                    Http\Admin\RequestHandler\Container\CreateUserHandlerFactory::class,
-                Http\Admin\RequestHandler\ToggleUserActiveHandler::class =>
-                    Http\Admin\RequestHandler\Container\ToggleUserActiveHandlerFactory::class,
-                Http\Admin\RequestHandler\UpdateUserHandler::class =>
-                    Http\Admin\RequestHandler\Container\UpdateUserHandlerFactory::class,
-                Http\Admin\RequestHandler\UpdateUserModalHandler::class =>
-                    Http\Admin\RequestHandler\Container\UpdateUserModalHandlerFactory::class,
-                Http\Admin\RequestHandler\CreateUserModalHandler::class =>
-                    Http\Admin\RequestHandler\Container\CreateUserModalHandlerFactory::class,
+                Http\Admin\Handler\CreateUserHandler::class =>
+                    Http\Admin\Handler\Container\CreateUserHandlerFactory::class,
+                Http\Admin\Handler\ToggleUserActiveHandler::class =>
+                    Http\Admin\Handler\Container\ToggleUserActiveHandlerFactory::class,
+                Http\Admin\Handler\UpdateUserHandler::class =>
+                    Http\Admin\Handler\Container\UpdateUserHandlerFactory::class,
+                Http\Admin\Handler\UpdateUserModalHandler::class =>
+                    Http\Admin\Handler\Container\UpdateUserModalHandlerFactory::class,
+                Http\Admin\Handler\CreateUserModalHandler::class =>
+                    Http\Admin\Handler\Container\CreateUserModalHandlerFactory::class,
                 Http\Admin\AssignableRolesProvider::class => Http\Admin\Container\AssignableRolesProviderFactory::class,
                 CommandHandler\CreateUserHandler::class   => CommandHandler\Container\CreateUserHandlerFactory::class,
                 CommandHandler\ToggleUserActiveHandler::class =>
@@ -223,18 +223,14 @@ final class ConfigProvider
                 Repository\UserRepository::class          => Repository\UserRepositoryFactory::class,
                 InitDbCommand::class                      => InitDbCommandFactory::class,
                 RouteProvider::class                      => Container\RouteProviderFactory::class,
-                Http\RequestHandler\LoginHandler::class   => Http\RequestHandler\Container\LoginHandlerFactory::class,
-                Http\RequestHandler\LogoutHandler::class  => Http\RequestHandler\Container\LogoutHandlerFactory::class,
-                Http\RequestHandler\RegistrationHandler::class =>
-                    Http\RequestHandler\Container\RegistrationHandlerFactory::class,
-                Http\RequestHandler\ResendVerificationHandler::class =>
-                    Http\RequestHandler\Container\ResendVerificationHandlerFactory::class,
-                Http\RequestHandler\UserListHandler::class =>
-                    Http\RequestHandler\Container\UserListHandlerFactory::class,
-                Http\RequestHandler\VerifyEmailHandler::class =>
-                    Http\RequestHandler\Container\VerifyEmailHandlerFactory::class,
-                Http\RequestHandler\SetPasswordHandler::class =>
-                    Http\RequestHandler\Container\SetPasswordHandlerFactory::class,
+                Http\Handler\LoginHandler::class          => Http\Handler\Container\LoginHandlerFactory::class,
+                Http\Handler\LogoutHandler::class         => Http\Handler\Container\LogoutHandlerFactory::class,
+                Http\Handler\RegistrationHandler::class   => Http\Handler\Container\RegistrationHandlerFactory::class,
+                Http\Handler\ResendVerificationHandler::class =>
+                    Http\Handler\Container\ResendVerificationHandlerFactory::class,
+                Http\Handler\UserListHandler::class       => Http\Handler\Container\UserListHandlerFactory::class,
+                Http\Handler\VerifyEmailHandler::class    => Http\Handler\Container\VerifyEmailHandlerFactory::class,
+                Http\Handler\SetPasswordHandler::class    => Http\Handler\Container\SetPasswordHandlerFactory::class,
                 Listener\SendVerificationEmailListener::class =>
                     Listener\Container\SendVerificationEmailListenerFactory::class,
                 RegisterWidgetListener::class             => RegisterWidgetListenerFactory::class,

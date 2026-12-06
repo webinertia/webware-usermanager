@@ -24,7 +24,7 @@ use Webware\MessageBus\MessageBusInterface;
 use Webware\MessageBus\MessageStatus;
 use Webware\UserManager\Command\ActivateUserCommand;
 use Webware\UserManager\Entity\User;
-use Webware\UserManager\Http\RequestHandler\VerifyEmailHandler;
+use Webware\UserManager\Http\Handler\VerifyEmailHandler;
 use Webware\UserManager\Query\FetchUserByVerificationTokenQuery;
 use Webware\UserManager\View\Helper\UserUrl;
 

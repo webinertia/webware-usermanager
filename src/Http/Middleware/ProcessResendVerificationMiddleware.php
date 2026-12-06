@@ -20,7 +20,7 @@ use Webware\MessageBus\MessageStatus;
 use Webware\UserManager\Command\RegenerateVerificationTokenCommand;
 use Webware\UserManager\Command\ResendVerificationEmailCommand;
 use Webware\UserManager\Entity\User;
-use Webware\UserManager\Http\RequestHandler\ResendVerificationHandler;
+use Webware\UserManager\Http\Handler\ResendVerificationHandler;
 use Webware\UserManager\Query\FetchUserByEmailQuery;
 use Webware\UserManager\View\Helper\UserUrl;
 

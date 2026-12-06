@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e8652347a8ab912dddcc13f8a7d90625",
+    "content-hash": "e61e2ff5b6827ce4c5e50bb0e7605bf3",
     "packages": [
         {
             "name": "brick/math",
@@ -4338,6 +4338,51 @@
             },
             "time": "2026-10-25T23:53:17+00:00",
             "published-time": "2026-10-25T23:56:42+00:00"
+        },
+        {
+            "name": "webware/webware-tools",
+            "version": "2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/webinertia/webware-tools.git",
+                "reference": "0edd81439196b786cdd2b78ead19e13c0dc832f2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/webinertia/webware-tools/zipball/0edd81439196b786cdd2b78ead19e13c0dc832f2",
+                "reference": "0edd81439196b786cdd2b78ead19e13c0dc832f2",
+                "shasum": ""
+            },
+            "require": {
+                "php": "~8.4.1 || ~8.5.0 || ~8.6.0"
+            },
+            "require-dev": {
+                "roave/security-advisories": "dev-master"
+            },
+            "type": "library",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Joey Smith",
+                    "email": "jsmith@webinertia.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "CI/CD tool config for the webware.",
+            "keywords": [
+                "mago",
+                "tools",
+                "webware"
+            ],
+            "support": {
+                "issues": "https://github.com/webinertia/webware-tools/issues",
+                "source": "https://github.com/webinertia/webware-tools/tree/2.0.0"
+            },
+            "time": "2026-12-06T18:42:13+00:00",
+            "published-time": "2026-12-06T18:46:10+00:00"
         }
     ],
     "packages-dev": [
@@ -13454,51 +13499,6 @@
             },
             "time": "2026-11-02T03:39:46+00:00",
             "published-time": "2026-11-02T03:39:51+00:00"
-        },
-        {
-            "name": "webware/webware-tools",
-            "version": "1.1.8",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/webinertia/webware-tools.git",
-                "reference": "a48a06227d27cf3336d351325d7a5f2245259985"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/webinertia/webware-tools/zipball/a48a06227d27cf3336d351325d7a5f2245259985",
-                "reference": "a48a06227d27cf3336d351325d7a5f2245259985",
-                "shasum": ""
-            },
-            "require": {
-                "php": "~8.4.1 || ~8.5.0 || ~8.6.0"
-            },
-            "require-dev": {
-                "roave/security-advisories": "dev-master"
-            },
-            "type": "library",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Joey Smith",
-                    "email": "jsmith@webinertia.net",
-                    "role": "Developer"
-                }
-            ],
-            "description": "CI/CD tool config for the webware.",
-            "keywords": [
-                "mago",
-                "tools",
-                "webware"
-            ],
-            "support": {
-                "issues": "https://github.com/webinertia/webware-tools/issues",
-                "source": "https://github.com/webinertia/webware-tools/tree/1.1.8"
-            },
-            "time": "2026-12-06T02:48:26+00:00",
-            "published-time": "2026-12-06T02:48:42+00:00"
         }
     ],
     "aliases": [],

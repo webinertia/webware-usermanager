@@ -27,8 +27,8 @@ use Webware\MessageBus\ResultInterface;
 use Webware\UserManager\Command\ActivateUserCommand;
 use Webware\UserManager\Command\SetPasswordCommand;
 use Webware\UserManager\Entity\User;
+use Webware\UserManager\Http\Handler\SetPasswordHandler;
 use Webware\UserManager\Http\Middleware\ProcessSetPasswordMiddleware;
-use Webware\UserManager\Http\RequestHandler\SetPasswordHandler;
 use Webware\UserManager\Query\FetchUserByVerificationTokenQuery;
 use WebwareTest\UserManager\Support\InputFilterHelper;
 

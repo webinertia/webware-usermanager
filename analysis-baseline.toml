@@ -103,6 +103,12 @@ message = 'Argument #1 of method `Webware\UserManager\Command\ToggleUserActiveCo
 count = 1
 
 [[issues]]
+file = "src/Http/Handler/UserListHandler.php"
+code = "possibly-false-argument"
+message = 'Argument #2 of method `Laminas\Diactoros\MessageTrait::withHeader` is possibly `false`, but parameter type `array<array-key, string>|string` does not accept it.'
+count = 1
+
+[[issues]]
 file = "src/Http/Middleware/LoginMiddleware.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
@@ -112,12 +118,6 @@ count = 2
 file = "src/Http/Middleware/LoginMiddleware.php"
 code = "possible-method-access-on-null"
 message = "Attempting to call a method on `null`."
-count = 1
-
-[[issues]]
-file = "src/Http/RequestHandler/UserListHandler.php"
-code = "possibly-false-argument"
-message = 'Argument #2 of method `Laminas\Diactoros\MessageTrait::withHeader` is possibly `false`, but parameter type `array<array-key, string>|string` does not accept it.'
 count = 1
 
 [[issues]]
