@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Webware\UserManager\Entity;
 
+use DateInvalidTimeZoneException;
 use DateTimeImmutable;
 use DateTimeZone;
 use Override;
@@ -68,6 +69,7 @@ class User implements UserInterface
         /** @var DateTimeImmutable|array<array-key, mixed>|string|null */
         public private(set) DateTimeImmutable|array|string|null $createdAt = null {
             get => $this->createdAt ?? new DateTimeImmutable();
+            /** @throws DateInvalidTimeZoneException */
             set(DateTimeImmutable|array|string|null $value) {
                 if (is_array($value) && isset($value['date'])) {
                     $this->createdAt = new DateTimeImmutable($value['date'], new DateTimeZone($value['timezone']));
@@ -84,6 +86,7 @@ class User implements UserInterface
         /** @var DateTimeImmutable|array<array-key, mixed>|string|null */
         public private(set) DateTimeImmutable|array|string|null $tokenCreatedAt = null {
             get => $this->tokenCreatedAt ?? new DateTimeImmutable();
+            /** @throws DateInvalidTimeZoneException */
             set(DateTimeImmutable|array|string|null $value) {
                 if (is_array($value) && isset($value['date'])) {
                     $this->tokenCreatedAt = DateTimeImmutable::createFromFormat(
