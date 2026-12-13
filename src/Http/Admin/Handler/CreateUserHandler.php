@@ -54,7 +54,7 @@ final class CreateUserHandler implements RequestHandlerInterface
             return $this->listHandler
                 ->handle($request)
                 ->withHeader(Header::PushUrl->value, $this->listUrl)
-                ->withHeader(Header::Trigger->value, (string) json_encode(['closeModal' => null]));
+                ->withHeader(Header::Trigger->value, json_encode(['closeModal' => null]));
         }
 
         $assignableRoles = $state instanceof CreateUserState ? $state->assignableRoles : [];
